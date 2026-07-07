@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asya Kesayanganku 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #fff6ee;
+            --blush: #ffd6e0;
+            --pink: #ff8fab;
+            --deep-pink: #ff5d8f;
+            --lavender: #c9a7ff;
+            --gold: #ffc857;
+            --plum: #6b3f5e;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(160deg, var(--cream) 0%, var(--blush) 55%, var(--lavender) 100%);
+        }
+
+        /* ---------- Intro curtain ---------- */
+        .curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            pointer-events: none;
+        }
+
+        .curtain-half {
+            flex: 1;
+            background: linear-gradient(135deg, var(--pink), var(--lavender));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .curtain-half.left {
+            animation: slideLeft 1.1s cubic-bezier(.77, 0, .18, 1) 0.4s forwards;
+        }
+
+        .curtain-half.right {
+            animation: slideRight 1.1s cubic-bezier(.77, 0, .18, 1) 0.4s forwards;
+        }
+
+        @keyframes slideLeft {
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        @keyframes slideRight {
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        .curtain-heart {
+            font-size: 3rem;
+            animation: heartBeat 0.8s ease-in-out infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        /* ---------- Floating background hearts ---------- */
+        .float-wrap {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            font-size: 1.4rem;
+            opacity: 0.55;
+            animation-name: floatUp;
+            animation-timing-function: ease-in;
+            animation-iteration-count: infinite;
+            filter: drop-shadow(0 2px 4px rgba(255, 93, 143, 0.25));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translateY(-55vh) translateX(15px) rotate(15deg);
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-110vh) translateX(-15px) rotate(-10deg);
+                opacity: 0;
+            }
+        }
+
+        /* ---------- Main content ---------- */
+        .stage {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .card {
+            position: relative;
+            width: min(92vw, 480px);
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 32px;
+            padding: 2.6rem 2rem 2.4rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 93, 143, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+            opacity: 0;
+            transform: translateY(40px) scale(0.9);
+            animation: cardIn 1s cubic-bezier(.34, 1.56, .64, 1) 1.3s forwards;
+        }
+
+        @keyframes cardIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .mascot {
+            font-size: 3.4rem;
+            display: inline-block;
+            animation: wiggle 2.4s ease-in-out infinite;
+            margin-bottom: 0.3rem;
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            100% {
+                transform: rotate(-6deg);
+            }
+
+            50% {
+                transform: rotate(6deg);
+            }
+        }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--deep-pink);
+            font-weight: 700;
+            margin: 0 0 0.4rem;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.4rem, 9vw, 3.4rem);
+            color: var(--plum);
+            margin: 0 0 0.6rem;
+            line-height: 1.05;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .sub {
+            color: #8a5b78;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0 0 2rem;
+            line-height: 1.5;
+        }
+
+        .btn-area {
+            position: relative;
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1.02rem;
+            padding: 0.95rem 1.8rem;
+            border-radius: 999px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(255, 93, 143, 0.45);
+            animation: pulse 1.8s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 14px 30px rgba(255, 93, 143, 0.55);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 10px 24px rgba(255, 93, 143, 0.45);
+            }
+
+            50% {
+                box-shadow: 0 10px 34px rgba(255, 93, 143, 0.7);
+            }
+        }
+
+        .btn-no {
+            background: #fff;
+            color: var(--plum);
+            border: 2px solid var(--lavender);
+            position: absolute;
+            z-index: 4;
+        }
+
+        .hint {
+            font-size: 0.78rem;
+            color: #a97ea0;
+            margin-top: 0.3rem;
+            font-weight: 600;
+        }
+
+        /* heart burst on yes click */
+        .burst {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .burst span {
+            position: absolute;
+            font-size: 1.6rem;
+            animation: burstOut 0.9s ease-out forwards;
+        }
+
+        @keyframes burstOut {
+            to {
+                transform: translate(var(--tx), var(--ty)) rotate(var(--tr));
+                opacity: 0;
+            }
+        }
+
+        /* exit transition */
+        .exit-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            pointer-events: none;
+        }
+
+        .exit-half {
+            flex: 1;
+            background: linear-gradient(135deg, var(--deep-pink), var(--lavender));
+            transform: scaleY(0);
+        }
+
+        .exit-half.top {
+            transform-origin: top;
+        }
+
+        .exit-half.bottom {
+            transform-origin: bottom;
+        }
+
+        body.leaving .exit-half {
+            animation: exitIn 0.75s cubic-bezier(.77, 0, .18, 1) forwards;
+        }
+
+        @keyframes exitIn {
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        body.leaving .stage {
+            animation: stageFade 0.6s ease forwards;
+        }
+
+        @keyframes stageFade {
+            to {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+        }
+
+        @media (max-width:420px) {
+            .card {
+                padding: 2rem 1.3rem 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Intro curtain animation -->
+    <div class="curtain" id="curtain">
+        <div class="curtain-half left"><span class="curtain-heart">💗</span></div>
+        <div class="curtain-half right"><span class="curtain-heart">💗</span></div>
+    </div>
+
+    <!-- Floating hearts background -->
+    <div class="float-wrap" id="floatWrap"></div>
+
+    <div class="stage" id="stage">
+        <div class="card">
+            <div class="mascot">🐻💞</div>
+            <p class="eyebrow">Untuk seseorang yang spesial</p>
+            <h1>Asya Kesayanganku</h1>
+            <p class="sub">aku cuma mau bilang satu hal ke kamu,<br>tolong jawab yang jujur ya 🥹</p>
+
+            <div class="btn-area" id="btnArea">
+                <button class="btn btn-yes" id="btnYes">AKU SAYANG KAMU 💖</button>
+                <button class="btn btn-no" id="btnNo">AKU GAK SAYANG</button>
+            </div>
+            <p class="hint">psst, coba pencet yang kanan itu deh 👀</p>
+        </div>
+    </div>
+
+    <div class="exit-curtain" id="exitCurtain">
+        <div class="exit-half top"></div>
+        <div class="exit-half bottom"></div>
+    </div>
+
+    <script>
+        // Remove intro curtain from flow after animation
+        const curtain = document.getElementById('curtain');
+        setTimeout(() => { curtain.style.display = 'none'; }, 1600);
+
+        // Floating hearts background
+        const floatWrap = document.getElementById('floatWrap');
+        const heartEmojis = ['💗', '💕', '💖', '✨', '🌸'];
+        for (let i = 0; i < 22; i++) {
+            const h = document.createElement('span');
+            h.className = 'heart';
+            h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+            const dur = 6 + Math.random() * 6;
+            h.style.animationDuration = dur + 's';
+            h.style.animationDelay = (Math.random() * 8) + 's';
+            floatWrap.appendChild(h);
+        }
+
+        // Dodging "AKU GAK SAYANG" button
+        const btnArea = document.getElementById('btnArea');
+        const btnNo = document.getElementById('btnNo');
+
+        function dodge() {
+            const areaRect = btnArea.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+            const maxX = Math.max(areaRect.width - btnRect.width, 0);
+            const maxY = Math.max(areaRect.height - btnRect.height, 0);
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            btnNo.style.left = newX + 'px';
+            btnNo.style.top = newY + 'px';
+        }
+
+        // Position it initially under the yes button, then make it dodge on any approach
+        window.addEventListener('load', () => {
+            setTimeout(dodge, 1600);
+        });
+
+        btnNo.addEventListener('mouseenter', dodge);
+        btnNo.addEventListener('mousemove', dodge);
+        btnNo.addEventListener('click', dodge);
+        btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); });
+        btnArea.addEventListener('mousemove', (e) => {
+            const r = btnNo.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2);
+            const dy = e.clientY - (r.top + r.height / 2);
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 90) dodge();
+        });
+
+        // "AKU SAYANG KAMU" -> heart burst + exit transition -> next.html
+        const btnYes = document.getElementById('btnYes');
+        btnYes.addEventListener('click', () => {
+            // heart burst
+            const burst = document.createElement('div');
+            burst.className = 'burst';
+            document.body.appendChild(burst);
+            const rect = btnYes.getBoundingClientRect();
+            for (let i = 0; i < 24; i++) {
+                const s = document.createElement('span');
+                s.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                s.style.left = (rect.left + rect.width / 2) + 'px';
+                s.style.top = (rect.top + rect.height / 2) + 'px';
+                const angle = Math.random() * 2 * Math.PI;
+                const dist = 80 + Math.random() * 180;
+                s.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                s.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                s.style.setProperty('--tr', (Math.random() * 360 - 180) + 'deg');
+                s.style.animationDelay = (Math.random() * 0.15) + 's';
+                burst.appendChild(s);
+            }
+
+            document.body.classList.add('leaving');
+            setTimeout(() => {
+                window.location.href = 'next.html';
+            }, 900);
+        });
+    </script>
+</body>
+
+</html>
